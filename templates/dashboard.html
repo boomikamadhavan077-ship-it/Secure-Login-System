@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard — SecureAuth{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <div class="dashboard-header">
+        <h1>Dashboard</h1>
+        <p class="subtitle">You are securely logged in</p>
+    </div>
+
+    <div class="card-grid">
+        <div class="info-card">
+            <div class="info-icon">👤</div>
+            <h3>Welcome</h3>
+            <p>Hello, <strong>{{ username }}</strong>! Your session is active and protected.</p>
+        </div>
+
+        <div class="info-card">
+            <div class="info-icon">🛡️</div>
+            <h3>Security Status</h3>
+            <ul class="security-list">
+                <li>Password hashed with bcrypt</li>
+                <li>Session cookie HttpOnly</li>
+                <li>CSRF protection enabled</li>
+                <li>Parameterized SQL queries</li>
+            </ul>
+        </div>
+
+        <div class="info-card">
+            <div class="info-icon">⚙️</div>
+            <h3>Quick Actions</h3>
+            <div class="action-buttons">
+                <a href="{{ url_for('logout') }}" class="btn btn-outline">Logout</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="project-note">
+        <h4>About this project</h4>
+        <p>
+            This Secure Login System was built as a Thiranex internship mini project.
+            It demonstrates industry-standard practices for authentication, password storage,
+            input validation, and session management using Python Flask and SQLite.
+        </p>
+    </div>
+</div>
+{% endblock %}

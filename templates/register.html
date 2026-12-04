@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Register — SecureAuth{% endblock %}
+
+{% block content %}
+<div class="auth-card">
+    <div class="auth-header">
+        <h1>Create Account</h1>
+        <p>Join SecureAuth with a strong password</p>
+    </div>
+
+    <form method="POST" action="{{ url_for('register') }}" class="auth-form" novalidate>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <div class="form-group">
+            <label for="username">Username</label>
+            {{ form.username(class="form-control", id="username", placeholder="Choose a username", autocomplete="username") }}
+            {% if form.username.errors %}
+                <div class="field-error">
+                    {% for error in form.username.errors %}{{ error }}{% endfor %}
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email Address</label>
+            {{ form.email(class="form-control", id="email", placeholder="you@example.com", autocomplete="email") }}
+            {% if form.email.errors %}
+                <div class="field-error">
+                    {% for error in form.email.errors %}{{ error }}{% endfor %}
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+            {{ form.password(class="form-control", id="password", placeholder="Min. 8 chars, mixed case, number & symbol", autocomplete="new-password") }}
+            {% if form.password.errors %}
+                <div class="field-error">
+                    {% for error in form.password.errors %}{{ error }}{% endfor %}
+                </div>
+            {% endif %}
+            <small class="hint">Must include uppercase, lowercase, digit and special character.</small>
+        </div>
+
+        <div class="form-group">
+            <label for="confirm_password">Confirm Password</label>
+            {{ form.confirm_password(class="form-control", id="confirm_password", placeholder="Re-enter your password", autocomplete="new-password") }}
+            {% if form.confirm_password.errors %}
+                <div class="field-error">
+                    {% for error in form.confirm_password.errors %}{{ error }}{% endfor %}
+                </div>
+            {% endif %}
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">{{ form.submit.label.text }}</button>
+    </form>
+
+    <div class="auth-footer">
+        <p>Already have an account? <a href="{{ url_for('login') }}">Log in</a></p>
+    </div>
+</div>
+{% endblock %}
